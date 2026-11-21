@@ -32,6 +32,17 @@ namespace KASHOP.BLL.Mapping
                ? src.SubImages.Select(img => $"/Images/{img.ImageUrl}").ToList()
         :      new List<string>());
 
+            TypeAdapterConfig<CartItem, CartItemResponse>.NewConfig()
+    .Map(dest => dest.ProductId, src => src.ProductId)
+    .Map(dest => dest.ProductName, src =>
+        src.Product.Translations
+            .FirstOrDefault(t => t.Language == CultureInfo.CurrentUICulture.Name).Name)
+    .Map(dest => dest.BasePrice, src => src.Product.BasePrice)
+    .Map(dest => dest.Discount, src => src.Product.Discount)
+    .Map(dest => dest.FinalPrice, src => src.Product.FinalPrice)
+    .Map(dest => dest.Count, src => src.Count)
+    .Map(dest => dest.MainImage, src => $"/Images/{src.Product.MainImage}")
+    .Map(dest => dest.IsInStock, src => src.Product.Quantity > 0);
 
 
 

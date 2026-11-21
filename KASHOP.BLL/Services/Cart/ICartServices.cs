@@ -11,7 +11,7 @@ namespace KASHOP.BLL.Services.Cart
 {
     public interface ICartServices
     {
-        Task<Result<CartItemResponse>> GetUserCart();
+        Task<Result<List<CartItemResponse>>> GetUserCart();
         Task<Result<bool>> AddToCart(CartItemRequest request);
         Task<Result<bool>> IncreaseCount(int productId);
         Task<Result<bool>> DecreaseCount(int productId);

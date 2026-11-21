@@ -17,6 +17,8 @@ namespace KASHOP.DAL.Data
         public DbSet<ProductTranslations> ProductTranslations { get; set; }
         public DbSet<Brand> Brands { get; set; }
         public DbSet<CartItem> CartItem { get; set; }
+        public DbSet<Order> Orders { get; set; }    
+        public DbSet<OrderItem> OrderItems { get; set; }
         public ApplicationDbContext(DbContextOptions<ApplicationDbContext> options, IHttpContextAccessor httpContextAccessor) : base(options)
         {
             _httpContextAccessor = httpContextAccessor;

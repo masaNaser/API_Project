@@ -1,6 +1,7 @@
 ﻿using KASHOP.DAL.Data;
 using KASHOP.DAL.Repository.Cart;
 using KASHOP.DAL.Repository.Category;
+using KASHOP.DAL.Repository.Order;
 using KASHOP.DAL.Repository.Product;
 using System;
 using System.Collections.Generic;
@@ -23,6 +24,7 @@ namespace KASHOP.DAL.Repository.UnitOfWork
         private IProductRepository? _ProductRepository;
         private ICategoryRepository? _CategoryRepository;
         private ICartRepository? _CartRepository;
+        private IOrderRepository? _OrderRepository;
         public IProductRepository ProductRepository { get
             {
                 if (_ProductRepository == null)
@@ -48,6 +50,17 @@ namespace KASHOP.DAL.Repository.UnitOfWork
                     _CartRepository = new CartRepository(_context);
                 }
                 return _CartRepository;
+            }
+        }
+        public IOrderRepository OrderRepository
+        {
+            get
+            {
+                if (_OrderRepository == null)
+                {
+                    _OrderRepository = new OrderRepository(_context);
+                }
+                return _OrderRepository;
             }
         }
         public UnitOfWork(ApplicationDbContext context) 
